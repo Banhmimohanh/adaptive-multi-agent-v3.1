@@ -22,10 +22,12 @@ We are committed to fostering a respectful and inclusive environment for all con
 
 If you experience or witness behavior that violates this code, you may report it through GitHub's abuse reporting mechanism:
 
-- Use the GitHub abuse report form linked from the repository's security/settings page.
-- For sensitive conduct issues, contact the project maintainers privately via the private security advisory pathway described in SECURITY.md.
+- Use [GitHub's abuse reporting](https://support.github.com/contact/report-abuse).
+- For a project security vulnerability, use the separate private advisory pathway described in SECURITY.md.
 
-All reports will be investigated promptly and handled in accordance with GitHub's community guidelines. Maintainers will act to protect reporters and other community members from further harm.
+Maintainers will assess reports as capacity permits and may warn, remove content,
+temporarily restrict participation or ban repeat offenders. Decisions should be
+proportionate and protect reporter privacy. GitHub's own enforcement is independent.
 
 ## Scope
 

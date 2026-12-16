@@ -24,17 +24,17 @@ body{margin:0;padding:0;background:#fff;color:#111}
 /* Main content */
 .site-main{max-width:860px;margin:auto;padding:80px 1rem 4rem;}
 .hero{text-align:center;margin-bottom:2rem;}
-.hero h2{font-size:2rem;margin-bottom 0.5rem;}
-.hero p{font-size:1.1rem;margin-bottom 1.5rem;max-width:600px;margin-left:auto;margin-right:auto;}
-.btn-primary{display:inline-block;padding:0.6rem 1.2rem;background:#1a73e8;color:#fff;border:none;border-radius:4px;font-size:1rem;cursor:text;text-decoration:none;}
+.hero h2{font-size:2rem;margin-bottom:0.5rem;}
+.hero p{font-size:1.1rem;margin-bottom:1.5rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.btn-primary{display:inline-block;padding:0.6rem 1.2rem;background:#1a73e8;color:#fff;border:none;border-radius:4px;font-size:1rem;cursor:pointer;text-decoration:none;}
 .btn-primary:hover{background:#1557b0;}
 
 .card{background:#fafafa;border:1px solid #eee;margin:2rem 0;padding:1.5rem;border-radius:6px;}
-.card h3{margin-top:0;font-size:1.25rem;margin-bottom 1rem;}
+.card h3{margin-top:0;font-size:1.25rem;margin-bottom:1rem;}
 .card ul{margin:0;padding-left:1.2rem;}
 .card ol{margin:0;padding-left:1.2rem;}
 .card dl{margin:0;}
-.card dl dt{font-weight:600;margin-top:0.5rem;margin-bottom 0.2rem;}
+.card dl dt{font-weight:600;margin-top:0.5rem;margin-bottom:0.2rem;}
 .card dl dd{margin:0;padding-left:1rem;line-height:1.5;}
 
 .site-footer{border-top:1px solid #ddd;color:#666;padding:2rem 1rem 1rem;text-align:center;font-size:0.85rem;}
@@ -42,7 +42,15 @@ body{margin:0;padding:0;background:#fff;color:#111}
 .site-footer a:hover{text-decoration:underline;}
 
 @media (max-width:600px){
-  .site-header .lang-switch{display:none;}
+  .site-header .lang-switch{float:none;display:block;}
   .hero h2{font-size:1.5rem;}
   .site-main{padding-top:60px;}
+}
+
+@media (prefers-color-scheme:dark){
+  body{background:#101d35;color:#f4f8ff}
+  a{color:#67e8d4}
+  .site-header{background:#101d35;border-color:#394860}
+  .card{background:#18263f;border-color:#394860}
+  .site-footer{color:#b9c8de;border-color:#394860}
 }

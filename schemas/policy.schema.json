@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMA advisory policy",
+  "type": "object",
+  "properties": {
+    "schema_note": {
+      "type": "string",
+      "default": "Advisory skill policy only; not native OpenCode configuration."
+    },
+    "version": {
+      "type": "string",
+      "default": "3.1"
+    },
+    "default_mode": {
+      "type": "string",
+      "default": "auto",
+      "enum": [
+        "auto",
+        "QUICK",
+        "STANDARD",
+        "DEEP",
+        "SWARM",
+        "RECOVERY"
+      ]
+    },
+    "max_concurrent_workers": {
+      "type": "integer",
+      "default": 4,
+      "minimum": 1
+    },
+    "max_delegation_depth": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1
+    },
+    "max_retry_attempts_per_route": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1
+    },
+    "max_fallback_routes_per_task": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 1
+    },
+    "max_improvement_iterations": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 1
+    },
+    "max_replan_iterations": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 1
+    },
+    "provider_cooldown_seconds": {
+      "type": "integer",
+      "default": 120,
+      "minimum": 0
+    },
+    "context_checkpoint_percent": {
+      "type": "integer",
+      "default": 80,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "prefer_free_models": {
+      "type": "boolean",
+      "default": true
+    },
+    "lock_main_agent_model": {
+      "type": "boolean",
+      "default": true
+    },
+    "independent_review_for_critical_tasks": {
+      "type": "boolean",
+      "default": true
+    },
+    "additional_paid_budget_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "project_state_directory": {
+      "type": "string",
+      "default": ".opencode/orchestration-state"
+    },
+    "allow_unapproved_new_charges": {
+      "type": "boolean",
+      "default": false
+    },
+    "adaptive_reasoning": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "mode": {
+          "type": "string",
+          "default": "auto"
+        },
+        "scope": {
+          "type": "string",
+          "default": "subagents_and_lead_when_supported"
+        },
+        "score_weights": {
+          "type": "object",
+          "properties": {
+            "complexity": {
+              "type": "integer",
+              "default": 30
+            },
+            "uncertainty": {
+              "type": "integer",
+              "default": 25
+            },
+            "dependencies": {
+              "type": "integer",
+              "default": 15
+            },
+            "consequence": {
+              "type": "integer",
+              "default": 20
+            },
+            "verification_difficulty": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "complexity",
+            "uncertainty",
+            "dependencies",
+            "consequence",
+            "verification_difficulty"
+          ],
+          "additionalProperties": true
+        },
+        "score_bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "integer",
+                "default": 0
+              },
+              "max": {
+                "type": "integer",
+                "default": 19
+              },
+              "effort": {
+                "type": "string",
+                "default": "minimal"
+              }
+            },
+            "required": [
+              "min",
+              "max",
+              "effort"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "critical_task_floor": {
+          "type": "string",
+          "default": "high"
+        },
+        "max_effort_escalations_per_task": {
+          "type": "integer",
+          "default": 1
+        },
+        "max_quality_reassessments_per_task": {
+          "type": "integer",
+          "default": 2
+        },
+        "prefer_effort_increase_before_model_upgrade_when_cost_effective": {
+          "type": "boolean",
+          "default": true
+        },
+        "allow_temporary_effort_override_only_when_supported": {
+          "type": "boolean",
+          "default": true
+        },
+        "respect_explicit_user_effort": {
+          "type": "boolean",
+          "default": true
+        },
+        "allow_unverified_native_parameters": {
+          "type": "boolean",
+          "default": false
+        },
+        "unknown_capability_behavior": {
+          "type": "string",
+          "default": "keep_effective_default_and_disclose_if_material"
+        },
+        "thinking_token_budget": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "default": "provider_verified_only"
+            },
+            "per_task_limit": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "per_model_overrides": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "mode",
+            "per_task_limit",
+            "per_model_overrides"
+          ],
+          "additionalProperties": true
+        },
+        "model_capability_overrides": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "role_effort_overrides": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        },
+        "record_effort_decisions_when_useful": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "enabled",
+        "mode",
+        "scope",
+        "score_weights",
+        "score_bands",
+        "critical_task_floor",
+        "max_effort_escalations_per_task",
+        "max_quality_reassessments_per_task",
+        "prefer_effort_increase_before_model_upgrade_when_cost_effective",
+        "allow_temporary_effort_override_only_when_supported",
+        "respect_explicit_user_effort",
+        "allow_unverified_native_parameters",
+        "unknown_capability_behavior",
+        "thinking_token_budget",
+        "model_capability_overrides",
+        "role_effort_overrides",
+        "record_effort_decisions_when_useful"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_note",
+    "version",
+    "default_mode",
+    "max_concurrent_workers",
+    "max_delegation_depth",
+    "max_retry_attempts_per_route",
+    "max_fallback_routes_per_task",
+    "max_improvement_iterations",
+    "max_replan_iterations",
+    "provider_cooldown_seconds",
+    "context_checkpoint_percent",
+    "prefer_free_models",
+    "lock_main_agent_model",
+    "independent_review_for_critical_tasks",
+    "additional_paid_budget_usd",
+    "project_state_directory",
+    "allow_unapproved_new_charges",
+    "adaptive_reasoning"
+  ],
+  "additionalProperties": true
+}

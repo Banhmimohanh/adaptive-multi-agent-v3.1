@@ -1,4 +1,22 @@
-# Adaptive Multi-Agent V3.1
+# AMA — Adaptive Multi-Agent V3.1.1 Community Edition
+
+**[Website hướng dẫn sử dụng AMA](https://banhmimohanh.github.io/adaptive-multi-agent-v3.1/)**
+— hướng dẫn Việt/Anh, prompt sao chép, chọn chế độ và tính mức suy luận tương tác.
+
+**Bản ứng viên, chưa phát hành.** Giữ nguyên 35 module V3.1 và gói ZIP lịch sử.
+Xem [hướng dẫn bản Community](docs/README.md), [cài đặt/nâng cấp](docs/installation.md)
+và [bằng chứng kiểm thử](docs/verification.md). Giấy phép MIT mới chỉ là
+[đề xuất chờ chủ sở hữu duyệt](docs/license-proposal.md).
+
+```sh
+python scripts/build_release.py
+python scripts/install_skill.py --archive dist/adaptive-multi-agent-v3.1.1.zip --project .
+python scripts/doctor.py --project .
+```
+
+Nội dung bên dưới giữ lại hướng dẫn V3.1; lệnh cài không có `--archive` vẫn dùng
+gói V3.1 để tương thích ngược. Skill là hướng dẫn cho agent, không tự cung cấp
+runtime điều phối hay giới hạn hóa đơn API.
 
 [English](README.md) · **Tiếng Việt** · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki)
 

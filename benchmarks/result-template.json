@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "status": "template-not-a-measurement",
+  "system": null,
+  "system_version": null,
+  "scenario": null,
+  "trial": null,
+  "environment": null,
+  "repository_commit": null,
+  "prompt_sha256": null,
+  "models_and_variants": [],
+  "budget_usd": null,
+  "metrics": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "main_agent_tokens": null,
+    "worker_tokens": null,
+    "cached_tokens": null,
+    "cost_usd": null,
+    "wall_seconds": null,
+    "task_success": null,
+    "tests_passed": null,
+    "tests_total": null,
+    "recovery_success": null,
+    "human_interventions": null,
+    "context_utilization": null,
+    "orchestration_overhead_seconds": null,
+    "model_calls": null
+  },
+  "evidence": [],
+  "blocked_measurements": []
+}

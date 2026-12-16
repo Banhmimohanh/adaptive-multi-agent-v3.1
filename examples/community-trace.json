@@ -1,0 +1,15 @@
+{
+  "type": "real-offline-execution",
+  "skill_sha256": "e7dbd11b3ede6c16bbcf586f66214b77f0849311316f46c8404470a54499de54",
+  "installed_modules": 35,
+  "policy_valid": true,
+  "opencode": {
+    "available": true,
+    "version": "opencode v2.4.3"
+  },
+  "local_runtime_status": "completed",
+  "local_credits_spent": 6,
+  "attempts": 3,
+  "resume_idempotent": true,
+  "model_calls": 0
+}

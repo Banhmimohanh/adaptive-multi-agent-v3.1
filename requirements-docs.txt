@@ -1,0 +1,2 @@
+# Optional open-source local documentation builder; no paid hosting required.
+mkdocs==1.6.1

@@ -1,0 +1,9 @@
+# Code Owners - Maintainers who can review and merge pull requests
+
+* @Banhmimohanh
+
+# The lead maintainer is responsible for all files by default.
+# Specific subteams can be added as the project grows.
+
+# Example:
+# @org/team-name path/to/directory/*

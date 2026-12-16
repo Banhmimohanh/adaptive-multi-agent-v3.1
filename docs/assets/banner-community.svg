@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">AMA — Adaptive Multi-Agent</title>
+  <desc id="desc">One orchestrator. Many agents. Smarter execution. V3.1.1 Community Edition release candidate.</desc>
+  <rect width="1200" height="320" rx="24" fill="#101d35"/>
+  <g stroke="#67e8d4" stroke-width="4" fill="none"><path d="m160 155-70-60m70 60 70-60m-70 60v90"/></g>
+  <g fill="#67e8d4"><circle cx="90" cy="95" r="20"/><circle cx="230" cy="95" r="20"/><circle cx="160" cy="245" r="20"/></g>
+  <circle cx="160" cy="155" r="36" fill="#f4f8ff"/>
+  <g font-family="system-ui,Segoe UI,sans-serif"><text x="310" y="112" font-size="58" font-weight="750" fill="#f4f8ff">AMA</text><text x="310" y="163" font-size="30" fill="#f4f8ff">Adaptive Multi-Agent</text><text x="310" y="212" font-size="25" fill="#67e8d4">One orchestrator. Many agents. Smarter execution.</text><text x="310" y="260" font-size="18" fill="#b9c8de">V3.1.1 COMMUNITY EDITION · RELEASE CANDIDATE</text></g>
+</svg>

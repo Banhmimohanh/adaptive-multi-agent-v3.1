@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "systems": ["vanilla-opencode", "ama-3.1", "ama-3.1.1", "oh-my-openagent"],
+  "minimum_repeated_trials": 5,
+  "scenarios": [
+    {"id": "quick-function", "mode": "QUICK", "task": "Implement stable firstUnique over a string array; return the first value occurring exactly once, or null.", "acceptance": "Empty, repeated, Unicode, prototype-like strings; independent tests required."},
+    {"id": "standard-review", "mode": "STANDARD", "task": "Fix a CSV importer to reject missing headers and malformed records with actionable errors.", "acceptance": "Equivalent supplied repository fixture, tests and file ownership across all systems."},
+    {"id": "swarm-change", "mode": "SWARM", "task": "Implement a backward-compatible API change with migration and independent code review.", "acceptance": "Same repository commit, API contract and integration tests across systems."},
+    {"id": "recovery", "mode": "RECOVERY", "task": "Recover a checkpoint after one injected transient provider failure.", "acceptance": "Preserve completed work and budget; one failure at identical step in each system."}
+  ]
+}

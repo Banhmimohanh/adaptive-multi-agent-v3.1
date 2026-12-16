@@ -1,0 +1,37 @@
+name: Community validation
+
+on:
+  push:
+    branches: [main, community/v3.1.1]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cross-platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install development validator
+        run: python3 -m pip install -r requirements-dev.txt
+      - name: Static repository checks
+        run: python3 scripts/check_repository.py
+      - name: Schema and policy semantics
+        run: python3 scripts/validate_policy.py --schema
+      - name: Unit and compatibility tests
+        run: python3 -m unittest discover -s tests
+      - name: Build deterministic community package
+        run: python3 scripts/build_release.py
+      - name: Validate historical package and run real installation demo
+        run: python3 examples/demo.py
+      - name: Verify scorer
+        run: node --test plugin/score.test.mjs

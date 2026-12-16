@@ -1,28 +1,85 @@
-# Đóng góp cho Adaptive Multi-Agent
+# Contributing to Adaptive Multi-Agent
 
-## Báo lỗi hoặc đề xuất
+## Ways to Contribute
 
-Mở một [issue trên GitHub](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/issues) với tiêu đề cụ thể. Khi báo lỗi, ghi phiên bản OpenCode, phiên bản skill, các bước tái hiện, kết quả mong đợi và kết quả thực tế. Nếu vấn đề liên quan đến model hoặc điều phối, cho biết khả năng nào của OpenCode đã được xác nhận. Che thông tin đăng nhập và dữ liệu riêng trong cấu hình, log, ảnh và ví dụ.
+- Report bugs or request features via issues
+- Submit pull requests with fixes or new functionality
+- Improve documentation
+- Add test cases
+- Help triage issues and verify reports
 
-## Quy trình thay đổi
+## Issue Reporting
 
-1. Fork repo và tạo nhánh riêng cho thay đổi.
-2. Sửa tài liệu, mẫu hoặc quy tắc trong phạm vi liên quan. Với thay đổi hành vi, cập nhật hướng dẫn tương ứng và mô tả cách kiểm chứng.
-3. Nếu thay đổi bất kỳ tệp nào trong `adaptive-multi-agent/`, tạo lại ZIP từ **gốc repo**. Chỉ để tệp dự kiến phát hành trong thư mục skill trước khi đóng gói.
-4. Chạy kiểm tra bên dưới. Mở pull request nêu lý do, phạm vi, kết quả và giới hạn còn lại.
+### Bug Reports
 
-## Đóng gói và kiểm tra
+Use the bug report template to describe the issue, reproduction steps, and expected behavior. Include:
+- OpenCode version and skill release
+- Steps to reproduce the behavior
+- Expected vs. actual results
+- Relevant module(s) affected
+- Configuration (OS, model, provider)
 
-Yêu cầu Python 3.12 trở lên. Tạo lại ZIP khi thư mục skill thay đổi:
+### Feature Requests
 
-```bash
-python -m zipfile -c adaptive-multi-agent-v3.1.zip adaptive-multi-agent
-```
+Use the feature request template to describe the suggested enhancement and its use case. Align with the project roadmap (see ROADMAP.md).
 
-Kiểm tra sau khi đóng gói hoặc sau khi sửa tài liệu:
+### Other Templates
 
-```bash
+- **Documentation**: Suggest docs improvements or additions
+- **Provider**: Propose new model/provider integration
+- **Benchmark**: Propose performance measurement improvements
+- **Integration**: Suggest new system or platform integrations
+- **Installation**: Report installation issues or request setup guides
+
+## Pull Request Process
+
+1. Fork the repository and create a branch from `main`
+2. Make your changes in a descriptive branch
+3. Ensure all checks pass (validation, tests, lint)
+4. Submit a pull request using the template, netting scope, acceptance criteria, and verified files
+5. Address review feedback
+6. Maintainers will review and merge
+
+## Development Setup
+
+- Python 3.12+ required
+- Install the skill using `python scripts/install_skill.py`
+- Validate package: `python scripts/validate_package.py`
+- Run tests: `python -m unittest discover -s tests`
+- Follow existing formatting conventions in `docs/` and `.github/`
+
+## Documentation
+
+- Update relevant docs in `docs/` directory
+- Follow existing formatting conventions
+- Ensure relative links are correct
+- Add new issue templates to `.github/ISSUE_TEMPLATE/` as needed
+
+## Code of Conduct
+
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md)
+- Be respectful and constructive in all interactions
+- Do not share credentials, private keys, or secrets
+
+## Community candidate checks and licensing
+
+The canonical skill path is `adaptive-multi-agent/`. Preserve all 35 modules and
+existing policy fields; changes to the compatibility fixture require explicit
+review against the original baseline. Do not regenerate it to hide regressions.
+Keep runtime state and generated `dist/` output out of Git.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python scripts/validate_policy.py --schema
+python scripts/check_repository.py
 python scripts/validate_package.py
+python -m unittest discover -s tests
+node --test plugin/score.test.mjs
+python scripts/build_release.py
+python examples/community_demo.py
 ```
 
-Script kiểm tra các tệp bắt buộc, tên và mô tả trong frontmatter, khả năng đọc JSON, cùng danh sách và nội dung tệp giữa ZIP và nguồn. Khác biệt về xuống dòng trong Markdown và JSON được bỏ qua để kiểm tra nhất quán giữa Windows và Linux. [GitHub Actions](.github/workflows/validate.yml) chạy cùng lệnh trên pull request và nhánh `main`. Khi phát hành, dùng tag khớp phiên bản ZIP; [workflow phát hành](.github/workflows/publish-package.yml) xác minh gói trước khi đẩy lên GitHub Packages.
+No project license has been adopted. Review the unadopted
+[MIT proposal](docs/license-proposal.md) with the owner before relying on
+redistribution/contribution licensing. Do not add third-party code without
+recording its provenance and applicable license.

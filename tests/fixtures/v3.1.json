@@ -1,0 +1,220 @@
+{
+  "baseline": "3c8e609e8801c042eefc0134897449dcbb7d9c5a",
+  "skill_sha256": "b1fbcceb921f6dadab35dcfd300d7673059458c2c494faa0ba631047daf77bf7",
+  "modules": [
+    [
+      "1",
+      "Core identity and mission"
+    ],
+    [
+      "2",
+      "Environment discovery and capability awareness"
+    ],
+    [
+      "3",
+      "Dynamic team formation"
+    ],
+    [
+      "4",
+      "Hierarchical and recursive delegation"
+    ],
+    [
+      "5",
+      "Intelligent model routing"
+    ],
+    [
+      "6",
+      "User-controlled model management"
+    ],
+    [
+      "7",
+      "Provider health monitoring"
+    ],
+    [
+      "8",
+      "Automatic model fallback"
+    ],
+    [
+      "9",
+      "Circuit breaker and dynamic load balancing"
+    ],
+    [
+      "10",
+      "Autonomous task scheduling"
+    ],
+    [
+      "11",
+      "Agent-to-agent communication"
+    ],
+    [
+      "12",
+      "Shared knowledge blackboard"
+    ],
+    [
+      "13",
+      "Context isolation and optimization"
+    ],
+    [
+      "14",
+      "Semantic task caching"
+    ],
+    [
+      "15",
+      "Adaptive reasoning budget"
+    ],
+    [
+      "16",
+      "Multi-agent debate and collective intelligence"
+    ],
+    [
+      "17",
+      "Competing hypotheses and root-cause analysis"
+    ],
+    [
+      "18",
+      "Evaluator-optimizer loop"
+    ],
+    [
+      "19",
+      "Agent performance profiling"
+    ],
+    [
+      "20",
+      "Dynamic agent replacement"
+    ],
+    [
+      "21",
+      "Workspace and execution isolation"
+    ],
+    [
+      "22",
+      "Hierarchical resource budget management"
+    ],
+    [
+      "23",
+      "Persistent memory architecture"
+    ],
+    [
+      "24",
+      "Durable execution and recovery"
+    ],
+    [
+      "25",
+      "Goal-driven autonomy"
+    ],
+    [
+      "26",
+      "Stagnation detection and dynamic replanning"
+    ],
+    [
+      "27",
+      "Observability, tracing and auditability"
+    ],
+    [
+      "28",
+      "Security and permissions"
+    ],
+    [
+      "29",
+      "Quality gates and verification"
+    ],
+    [
+      "30",
+      "Termination and completion control"
+    ],
+    [
+      "31",
+      "Adaptive execution modes"
+    ],
+    [
+      "32",
+      "Master execution lifecycle"
+    ],
+    [
+      "33",
+      "Final reporting protocol"
+    ],
+    [
+      "34",
+      "Operational principles"
+    ],
+    [
+      "35",
+      "Initialization"
+    ]
+  ],
+  "policy": {
+    "schema_note": "Advisory skill policy only; not native OpenCode configuration.",
+    "version": "3.1",
+    "default_mode": "auto",
+    "max_concurrent_workers": 4,
+    "max_delegation_depth": 2,
+    "max_retry_attempts_per_route": 2,
+    "max_fallback_routes_per_task": 3,
+    "max_improvement_iterations": 3,
+    "max_replan_iterations": 3,
+    "provider_cooldown_seconds": 120,
+    "context_checkpoint_percent": 80,
+    "prefer_free_models": true,
+    "lock_main_agent_model": true,
+    "independent_review_for_critical_tasks": true,
+    "additional_paid_budget_usd": null,
+    "project_state_directory": ".opencode/orchestration-state",
+    "allow_unapproved_new_charges": false,
+    "adaptive_reasoning": {
+      "enabled": true,
+      "mode": "auto",
+      "scope": "subagents_and_lead_when_supported",
+      "score_weights": {
+        "complexity": 30,
+        "uncertainty": 25,
+        "dependencies": 15,
+        "consequence": 20,
+        "verification_difficulty": 10
+      },
+      "score_bands": [
+        {
+          "min": 0,
+          "max": 19,
+          "effort": "minimal"
+        },
+        {
+          "min": 20,
+          "max": 39,
+          "effort": "low"
+        },
+        {
+          "min": 40,
+          "max": 64,
+          "effort": "medium"
+        },
+        {
+          "min": 65,
+          "max": 84,
+          "effort": "high"
+        },
+        {
+          "min": 85,
+          "max": 100,
+          "effort": "maximum"
+        }
+      ],
+      "critical_task_floor": "high",
+      "max_effort_escalations_per_task": 1,
+      "max_quality_reassessments_per_task": 2,
+      "prefer_effort_increase_before_model_upgrade_when_cost_effective": true,
+      "allow_temporary_effort_override_only_when_supported": true,
+      "respect_explicit_user_effort": true,
+      "allow_unverified_native_parameters": false,
+      "unknown_capability_behavior": "keep_effective_default_and_disclose_if_material",
+      "thinking_token_budget": {
+        "mode": "provider_verified_only",
+        "per_task_limit": null,
+        "per_model_overrides": {}
+      },
+      "model_capability_overrides": {},
+      "role_effort_overrides": {},
+      "record_effort_decisions_when_useful": true
+    }
+  }
+}

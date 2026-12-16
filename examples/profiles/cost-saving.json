@@ -1,0 +1,4 @@
+{
+  "max_concurrent_workers": 2,
+  "prefer_free_models": true
+}

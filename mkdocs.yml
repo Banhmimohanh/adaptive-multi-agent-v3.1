@@ -1,0 +1,28 @@
+site_name: AMA — Adaptive Multi-Agent
+site_description: V3.1.1 Community Edition candidate documentation
+repo_url: https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1
+docs_dir: docs
+site_dir: site
+theme:
+  name: mkdocs
+  navigation_depth: 2
+hooks:
+  - scripts/docs_hooks.py
+exclude_docs: |
+  /index.html
+nav:
+  - Getting started: README.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - Architecture and runtime API: architecture.md
+  - Modules: modules.md
+  - Compatibility: compatibility.md
+  - Security: security-model.md
+  - Migration and release: release-v3.1.1.md
+  - Test evidence: verification.md
+  - Community: community-launch.md
+  - Audit: community-audit.md
+  - Attribution: attribution.md
+markdown_extensions:
+  - fenced_code
+  - tables

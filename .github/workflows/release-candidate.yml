@@ -1,0 +1,26 @@
+name: Prepare release candidate (no publication)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install -r requirements-dev.txt
+      - run: python3 scripts/validate_policy.py --schema
+      - run: python3 scripts/check_repository.py
+      - run: python3 -m unittest discover -s tests
+      - run: node --test plugin/score.test.mjs
+      - run: python3 examples/community_demo.py
+      - run: python3 scripts/build_release.py
+      - name: Record checksums
+        run: cat dist/*.sha256
+      # Assets remain build outputs; publishing a GitHub Release needs owner approval.

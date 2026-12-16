@@ -1,0 +1,2 @@
+# Development validation only; Skill Edition and installer use the standard library.
+jsonschema==4.23.0

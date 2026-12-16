@@ -1,0 +1,4 @@
+{
+  "default_mode": "QUICK",
+  "max_concurrent_workers": 1
+}
