@@ -19,7 +19,7 @@ Also included: a [45–60 second demo recording script](demo-recording-script.md
 
 ## Verify claims yourself
 
-- Install the skill with `python scripts/install_skill.py` from the repository root (Python 3.12+). Add `--project PATH` for a project-local install.
+- Install the skill with `python scripts/install_skill.py` from the repository root (Python 3.12+). Add `--project PATH` for an existing project directory.
 - Run `python examples/demo.py` to validate the shipped ZIP and test the installer in a temporary project.
 - Run the deterministic runtime preview with `python -m runtime start examples/runtime-plan.json --state demo.db` and inspect it with `python -m runtime status --state demo.db`.
 - Run the package benchmark with `python scripts/benchmark_package.py --runs 15`. It measures local package handling only, not model quality or provider cost.

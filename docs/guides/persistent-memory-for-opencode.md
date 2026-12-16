@@ -86,7 +86,7 @@ python -m runtime start examples/runtime-plan.json --state demo.db
 python -m runtime status --state demo.db
 ```
 
-`status` is a read-only snapshot. `python -m runtime resume --state demo.db` continues a waiting or interrupted run. The runtime uses a SQLite lease to prevent two processes executing the same database. If an attempt was interrupted mid-run, recovery marks it `interrupted`; the task becomes pending only when both the recorded attempt and current adapter are replay-safe. Otherwise it fails as `interrupted_non_replay_safe` so side effects are not blindly repeated.
+`status` is a read-only snapshot. `python -m runtime resume --state demo.db` continues a waiting or interrupted run. The runtime uses a SQLite lease to prevent two processes executing the same database. If an attempt was interrupted mid-run, recovery marks it `interrupted`; the task becomes pending only when both the recorded attempt and the current adapter are replay-safe. Dispatch then still requires an untried replay-safe route. Otherwise the task fails with `interrupted_non_replay_safe` or `no_replay_safe_route`, so side effects are not blindly repeated.
 
 ## Limits
 

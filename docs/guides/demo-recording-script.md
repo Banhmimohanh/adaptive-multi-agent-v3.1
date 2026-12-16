@@ -20,7 +20,7 @@ A short screen recording for GitHub Discussions, YouTube Shorts, or a social pos
 | 20–25s | Run `python -m runtime start examples/runtime-plan.json --state demo.db` | "Now run a small plan: draft, then review." |
 | 25–38s | Highlight the attempts list: `worker-unavailable` → `transient_failure`, then `worker-text` → `completed`, then `reviewer-1` → `completed` | "The first worker fails. The next compatible route takes over, the quality gate passes, and the reviewer runs." |
 | 38–45s | Highlight `"spent": 6, "budget": 10` and the review task effort fields | "Three attempts, six of ten local credits, with effort recommendations recorded per task." |
-| 45–55s | Run `python -m runtime status --state demo.db` briefly, then show the end card | "State is saved in SQLite, so you can inspect or resume it later. The runtime preview uses local adapters — no hidden API calls." |
+| 45–55s | Run `python -m runtime status --state demo.db` briefly, then show the end card | "State is saved in SQLite, so you can inspect the run later or resume it if unfinished. The runtime preview uses local adapters — no hidden API calls." |
 | 55–60s | End card: repo URL + `python -m runtime start examples/runtime-plan.json --state demo.db` | "Code, limits, and the example plan are in the repo." |
 
 ## Expected demo output

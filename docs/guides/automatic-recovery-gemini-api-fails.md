@@ -54,7 +54,7 @@ Log the failure scope, retries, route used, and verification result. Never repor
 
 The separate runtime preview in `runtime/` implements bounded fallback and cooldown with local deterministic adapters. In [examples/runtime-plan.json](../../examples/runtime-plan.json), `worker-unavailable` raises a transient failure (cost 1 local credit) and enters cooldown; `worker-text` is tried next and passes the task's quality gate (cost 2); the reviewer completes (cost 3). The result is 3 attempts and 6 of 10 local credits. The first failed worker is not tried again for that task.
 
-Its SQLite database records the job, tasks, workers, and attempts; there is no separate checkpoint command or checkpoint table. If a run is interrupted, `python -m runtime resume --state DB` marks the running attempt interrupted. The unfinished task becomes eligible for an untried replay-safe route only when the interrupted adapter was replay-safe. A job whose only remaining work is cooling down must also be resumed explicitly. This is a local mechanics demo, not Gemini integration.
+Its SQLite database records the job, tasks, workers, and attempts; there is no separate checkpoint command or checkpoint table. If a run is interrupted, `python -m runtime resume --state DB` marks the running attempt interrupted. The unfinished task becomes eligible for an untried replay-safe route only when both the recorded attempt and the current adapter are marked replay-safe; otherwise it fails as `interrupted_non_replay_safe`. A job whose only remaining work is cooling down must also be resumed explicitly. This is a local mechanics demo, not Gemini integration.
 
 ## Try it
 
