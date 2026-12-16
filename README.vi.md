@@ -1,6 +1,6 @@
 # Adaptive Multi-Agent V3.1
 
-[English](README.md) · **Tiếng Việt**
+[English](README.md) · **Tiếng Việt** · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki)
 
 **Skill điều phối nhiều AI agent cho OpenCode V2.** Giúp agent chính chia việc, chọn model theo vai trò, xử lý lỗi có giới hạn và kiểm chứng kết quả trước khi bàn giao.
 
