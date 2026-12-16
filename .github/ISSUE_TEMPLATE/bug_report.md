@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-description: File a report to help us improve
+about: File a report to help us improve
 title: "[Bug] "
 labels: ['bug', 'triage']
 assignees: ''

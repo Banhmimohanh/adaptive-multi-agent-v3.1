@@ -18,8 +18,10 @@ def check():
                 "adaptive-multi-agent/SKILL.md", "schemas/policy.schema.json"]
     errors.extend(f"Missing required file: {name}" for name in required if not (ROOT / name).is_file())
     templates = list((ROOT / ".github/ISSUE_TEMPLATE").glob("*.md"))
-    if len(templates) != 7:
-        errors.append("Expected seven issue templates")
+    required_templates = {"benchmark.md", "bug.md", "docs.md", "feature.md",
+                          "installation.md", "integration.md", "provider.md"}
+    missing_templates = required_templates - {template.name for template in templates}
+    errors.extend(f"Missing required issue template: {name}" for name in sorted(missing_templates))
     for template in templates:
         text = template.read_text(encoding="utf-8")
         if not text.startswith("---\n") or not re.search(r"^about:\s*\S", text, re.M):
