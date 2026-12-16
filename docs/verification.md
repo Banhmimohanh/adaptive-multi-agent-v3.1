@@ -10,7 +10,7 @@ Community checks executed locally:
 
 | Check | Actual outcome |
 | --- | --- |
-| Python unittest discovery | 25/25 passed, including original 14 and 11 community tests |
+| Python unittest discovery | 28/28 passed, including original 14 and three website contract tests |
 | Original V3.1 package validation | 19 files match historical ZIP |
 | Policy semantic + Draft 2020-12 schema validation | passed with jsonschema 4.23.0 |
 | JavaScript scorer | 4/4 test groups passed |
@@ -27,8 +27,27 @@ The 19 immutable skill files retain their V3.1 specification label; V3.1.1 denot
 the community distribution/tooling release.
 
 No hosted CI, Linux/macOS execution, live plugin integration, comparative inference
-or provider billing result is claimed. Wrapper execution and mobile viewport tests
-remain pending. Static secret-pattern scanning cannot prove absence of secrets.
+or provider billing result is claimed. Wrapper execution remains pending.
+Static secret-pattern scanning cannot prove absence of secrets.
+
+## Published bilingual website (2026-12-16)
+
+- Live URL: https://banhmimohanh.github.io/adaptive-multi-agent-v3.1/
+- GitHub Pages source verified in repository settings: `community/v3.1.1`, `/docs`.
+  No merge into `main` or release publication was performed.
+- Repository homepage verified through the public GitHub API as the same URL.
+- Published HTML returned HTTPS 200 and loaded the bilingual guide, CSS and logo.
+  Browser verification found 11 sections, seven copy controls, 12 repository links,
+  and working English switching with the first prompt translated.
+- All 6,250 calculator combinations passed again on the live deployment.
+- Local browser checks at 390px passed menu, search, platform, language and theme
+  interactions without horizontal overflow. JavaScript syntax check passed.
+- Social preview JPEG returned 200 from the published branch (39,040 bytes).
+- Source publication: `d4677b4647d4ecb41ceb144c4737409eacd29384`; binary asset
+  upload: `dbc8dc29900249a0004c026c464ba0fec1edd65a`.
+- Remote/local content comparison ignoring end-of-line whitespace found only two
+  original issue templates retained on the remote branch. Immutable skill, plugin,
+  runtime and historical archive content was preserved.
 
 The first worker QA report was rejected: it cited stale missing-runtime notes and
 contained incorrect Python type/formula claims. A subsequent worker reply lacked
