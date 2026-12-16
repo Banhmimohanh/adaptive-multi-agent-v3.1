@@ -6,7 +6,7 @@
 
 [![Validate package](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml)
 
-[Tiếng Việt](README.vi.md) · [Documentation site](https://banhmimohanh.github.io/adaptive-multi-agent-v3.1/) · [Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/discussions)
+[Tiếng Việt](README.vi.md) · [Documentation site](https://banhmimohanh.github.io/adaptive-multi-agent-v3.1/) · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki) · [Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/discussions)
 
 ## Project direction
 
@@ -55,6 +55,8 @@ The [demo](examples/README.md) validates the actual ZIP and installs the skill i
 
 The optional [OpenCode runtime plugin](plugin/README.md) adds a callable tool, `adaptive_reasoning_effort`, that computes a recommendation from supplied ratings. The plugin is enabled separately from the skill and leaves model settings, agent configuration, and provider connections unchanged.
 
+The separate [local runtime preview](runtime/README.md) executes a JSON plan with bounded fallback, a credit budget, SQLite checkpoints, and output quality gates. Try it with `python -m runtime start examples/runtime-plan.json --state demo.db`. The example uses local adapters with no inference calls.
+
 ## Distribution
 
 [Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) has the current ZIP and the previous V3 ZIP. The GHCR workflow distributes the V3.1 ZIP as a versioned OCI artifact:
@@ -69,6 +71,7 @@ oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.1
 | --- | --- |
 | [`adaptive-multi-agent/`](adaptive-multi-agent/) | Installable skill, advisory policy, references and templates. |
 | [`plugin/`](plugin/) | Optional V2 server tool and scoring tests. |
+| [`runtime/`](runtime/) | Standalone runner and recovery instructions for local plans. |
 | [`scripts/`](scripts/) | Installer, package validator and reproducible benchmark. |
 | [`examples/`](examples/) | Runnable installation demo and an example prompt. |
 | [`docs/`](docs/) | Project design and static documentation site. |

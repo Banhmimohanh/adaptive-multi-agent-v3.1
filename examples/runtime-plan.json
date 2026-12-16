@@ -1,0 +1,46 @@
+{
+  "budget": 10,
+  "failure_threshold": 1,
+  "cooldown_seconds": 5,
+  "workers": [
+    {
+      "id": "worker-text",
+      "roles": ["draft"],
+      "model": "safe-text",
+      "cost": 2,
+      "handler": "text"
+    },
+    {
+      "id": "worker-unavailable",
+      "roles": ["draft"],
+      "model": "transient-fail",
+      "cost": 1,
+      "handler": "unavailable"
+    },
+    {
+      "id": "reviewer-1",
+      "roles": ["reviewer"],
+      "model": "reviewer-model",
+      "cost": 3,
+      "handler": "text"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-draft",
+      "role": "draft",
+      "input": "Generate a plan for multi-agent orchestration.",
+      "ratings": [1, 2, 1, 2, 1],
+      "requires": [],
+      "expect": "plan"
+    },
+    {
+      "id": "task-review",
+      "role": "reviewer",
+      "input": "Review the draft plan for completeness and correctness.",
+      "ratings": [2, 3, 2, 3, 2],
+      "requires": ["task-draft"],
+      "expect": "Review"
+    }
+  ]
+}
