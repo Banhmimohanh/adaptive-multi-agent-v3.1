@@ -1,0 +1,15 @@
+{
+  "tasks": [],
+  "allowed_states": [
+    "PENDING",
+    "READY",
+    "CLAIMED",
+    "RUNNING",
+    "BLOCKED",
+    "REVIEW",
+    "VERIFIED",
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED"
+  ]
+}

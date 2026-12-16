@@ -1,0 +1,6 @@
+{
+  "note": "Record only actual configured agent/model IDs; not native config.",
+  "main_model_locked": true,
+  "agents": [],
+  "disabled_providers": []
+}
