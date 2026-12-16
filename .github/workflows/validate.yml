@@ -18,3 +18,9 @@ jobs:
           persist-credentials: false
       - name: Verify skill and ZIP
         run: python3 scripts/validate_package.py
+      - name: Test the installer
+        run: python3 -m unittest discover -s tests
+      - name: Exercise the installation demo
+        run: python3 examples/demo.py
+      - name: Test the reasoning scorer
+        run: node --test plugin/score.test.mjs

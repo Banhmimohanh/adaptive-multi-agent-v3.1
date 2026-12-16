@@ -1,78 +1,85 @@
+![Adaptive Multi-Agent V3.1](docs/assets/banner.svg)
+
 # Adaptive Multi-Agent V3.1
 
-**Skill điều phối nhiều AI agent cho OpenCode V2.** Giúp agent chính chia việc, chọn model theo vai trò, xử lý lỗi có giới hạn và kiểm chứng kết quả trước khi bàn giao.
+**An OpenCode V2 skill for coordinating multiple AI agents.** Divide work into verifiable tasks, choose models by role, recover from failures within agreed limits, and check results before delivery.
 
 [![Validate package](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml)
 
-[Tải ZIP](https://raw.githubusercontent.com/Banhmimohanh/adaptive-multi-agent-v3.1/main/adaptive-multi-agent-v3.1.zip) · [Bản phát hành](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Thiết kế và định hướng](docs/project-overview.md) · [Đóng góp](CONTRIBUTING.md)
+[Tiếng Việt](README.vi.md) · [Documentation site](https://banhmimohanh.github.io/adaptive-multi-agent-v3.1/) · [Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/discussions)
 
-## Mục tiêu dự án
+## Project direction
 
-Khi một nhiệm vụ cần khảo sát, triển khai và kiểm thử, giao toàn bộ cho một model có thể làm tăng thời gian, chi phí và khó đối chiếu kết quả. Skill này hướng dẫn agent chính giữ quyền tích hợp, giao việc cho agent phù hợp và kiểm tra bằng chứng trước khi báo hoàn tất.
+Multi-step work is easier to review when each agent has a clear deliverable, file scope and acceptance check. This project gives the lead agent a repeatable way to divide work, respect model and budget choices, recover from checkpoints, and report what it verified. Run a small task directly; delegate only when another agent would add useful independent work or review.
 
-Skill phù hợp với người dùng OpenCode đã có hoặc định cấu hình subagent cho công việc phát triển, nghiên cứu và gỡ lỗi. Việc nhỏ có thể xử lý trực tiếp; việc độc lập có thể giao song song nếu OpenCode hỗ trợ.
-
-## Chức năng chính
-
-| Chức năng | Cách áp dụng |
+| Capability | What the skill guides |
 | --- | --- |
-| Phân rã và giao việc | Xác định đầu ra, phụ thuộc, phạm vi tệp và tiêu chí nghiệm thu cho từng agent. |
-| Chọn model theo vai trò | Đối chiếu model đã cấu hình với độ khó và quyền được cấp. Ưu tiên tuyến miễn phí hoặc chi phí thấp khi đủ khả năng. |
-| Điều chỉnh độ sâu suy luận | Chấm mỗi việc theo độ khó, độ bất định, phụ thuộc, hậu quả và độ khó kiểm chứng. Chỉ ánh xạ sang mức suy luận mà model và OpenCode thực sự hỗ trợ. |
-| Phục hồi lỗi có giới hạn | Lưu tiến độ, phân biệt lỗi tạm thời với lỗi xác thực hoặc hết hạn mức, rồi chọn phương án thay thế được phép. |
-| Bộ nhớ và kiểm chứng | Có mẫu theo dõi nhiệm vụ, quyết định, trạng thái nhà cung cấp và điểm khôi phục. Agent chính đối chiếu báo cáo với tệp, kiểm thử hoặc kết quả quan sát được. |
+| Task decomposition | Identify dependencies, assign file ownership and run independent work in parallel where supported. |
+| Model selection | Use configured providers and choose a model suited to each role and the user's budget. Keep temporary fallback separate from preferred settings. |
+| Adaptive reasoning | Rate five task factors on a 0–4 scale and translate a weighted score into one of five logical effort bands. |
+| Bounded recovery | Checkpoint useful work, classify errors, honor provider limits and retry only the unfinished part. |
+| Evidence and memory | Verify reports against files, test results or other observable outputs. Keep project state concise and free of secrets. |
 
-**Mới trong V3.1:** Module 15 bổ sung *Adaptive Reasoning Effort*, dùng thang 0–100 để đề xuất một trong năm mức từ `minimal` đến `maximum`. Mức đề xuất và mức áp dụng được ghi nhận riêng khi cần. Xem [hướng dẫn chi tiết](adaptive-multi-agent/references/adaptive-reasoning.md) và [lịch sử thay đổi](adaptive-multi-agent/CHANGELOG.md).
+**V3.1** adds the Adaptive Reasoning Effort rubric to module 15 while preserving all 35 modules. See the [Vietnamese design overview](docs/project-overview.md), [reasoning rubric](adaptive-multi-agent/references/adaptive-reasoning.md), and [changelog](adaptive-multi-agent/CHANGELOG.md).
 
-## Cài đặt và chạy thử
+## Quick start
 
-1. Tải và giải nén [adaptive-multi-agent-v3.1.zip](adaptive-multi-agent-v3.1.zip), hoặc lấy thư mục [`adaptive-multi-agent/`](adaptive-multi-agent/) từ repo.
-2. Sao chép **cả thư mục** `adaptive-multi-agent` vào một trong các vị trí:
+With this repository cloned and Python 3.12+, install in one command from its root:
 
-   | Phạm vi | Đường dẫn sau khi chép |
-   | --- | --- |
-   | Riêng dự án | `<project>/.opencode/skills/adaptive-multi-agent/SKILL.md` |
-   | Toàn cục | `~/.config/opencode/skills/adaptive-multi-agent/SKILL.md` |
-   | Toàn cục khi có `XDG_CONFIG_HOME` | `$XDG_CONFIG_HOME/opencode/skills/adaptive-multi-agent/SKILL.md` |
+```bash
+python scripts/install_skill.py
+```
 
-   Trên Windows, `~` là thư mục người dùng (`%USERPROFILE%`). Nếu Desktop hoặc ứng dụng di động kết nối tới máy chủ OpenCode khác, đặt skill trên máy chạy OpenCode.
-3. Mở đúng dự án rồi gửi một yêu cầu như:
+Add `--project PATH` to install in an existing project's `.opencode/skills` directory. The installer preserves an existing installation. Otherwise, download and extract the [V3.1 ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.1/adaptive-multi-agent-v3.1.zip), then copy the complete `adaptive-multi-agent/` directory:
 
-   > @adaptive-multi-agent Kiểm tra subagent và model hiện có. Hãy dùng STANDARD để khảo sát hai hướng độc lập cho tác vụ này, giữ nguyên model chính và ưu tiên worker miễn phí. Trước khi kết luận, đối chiếu từng phát hiện với mã nguồn hoặc kết quả kiểm thử.
+| Scope | Resulting file |
+| --- | --- |
+| Project | `<project>/.opencode/skills/adaptive-multi-agent/SKILL.md` |
+| Global | `~/.config/opencode/skills/adaptive-multi-agent/SKILL.md` |
+| Global with `XDG_CONFIG_HOME` | `$XDG_CONFIG_HOME/opencode/skills/adaptive-multi-agent/SKILL.md` |
 
-Nếu OpenCode chưa thấy skill, kiểm tra đúng đường dẫn, tránh lồng thêm thư mục cùng tên, và xem quyền nạp skill trong [tài liệu OpenCode](https://opencode.ai/docs/skills).
+On Windows, `~` is the user's home directory. Install where the OpenCode server is running. Then try this prompt:
 
-## GitHub Packages
+> @adaptive-multi-agent Inspect the available agents and models. Use STANDARD mode to investigate two independent parts of this task. Keep my main model and verify the results with files or tests before reporting completion.
 
-Workflow phát hành phân phối cùng ZIP dưới dạng hiện vật OCI cho người dùng [ORAS](https://oras.land/). Tải rồi giải nén và cài skill theo các bước trên:
+See the official [OpenCode skill guide](https://opencode.ai/docs/skills) for discovery and permissions.
+
+## Demo, plugin and benchmark
+
+```bash
+python examples/demo.py
+python scripts/benchmark_package.py
+```
+
+The [demo](examples/README.md) validates the actual ZIP and installs the skill into a temporary project. It runs locally without model calls. The [benchmark](benchmarks/README.md) measures that package validation and installation workflow; it does not measure LLM quality or provider speed.
+
+The optional [OpenCode runtime plugin](plugin/README.md) adds a callable tool, `adaptive_reasoning_effort`, that computes a recommendation from supplied ratings. The plugin is enabled separately from the skill and leaves model settings, agent configuration, and provider connections unchanged.
+
+## Distribution
+
+[Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) has the current ZIP and the previous V3 ZIP. The GHCR workflow distributes the V3.1 ZIP as a versioned OCI artifact:
 
 ```bash
 oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.1
 ```
 
-[GitHub Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) cung cấp tệp ZIP tải trực tiếp qua trình duyệt.
+## Repository guide
 
-## Cấu trúc repo
-
-| Thành phần | Nội dung |
+| Location | Contents |
 | --- | --- |
-| [`SKILL.md`](adaptive-multi-agent/SKILL.md) | Điểm nạp chính, gồm 35 module hướng dẫn điều phối. |
-| [`policy.json`](adaptive-multi-agent/policy.json) | Mặc định tham khảo cho giới hạn worker, lần thử lại, ngân sách và độ sâu suy luận. |
-| [`references/`](adaptive-multi-agent/references/) | [Cách vận hành](adaptive-multi-agent/references/operations.md) và [bảng chọn mức suy luận](adaptive-multi-agent/references/adaptive-reasoning.md). |
-| [`templates/`](adaptive-multi-agent/templates/) | Mẫu giao việc, báo cáo và trạng thái theo dự án. |
-| [`docs/project-overview.md`](docs/project-overview.md) | Luồng làm việc, ví dụ thực tế, giới hạn và định hướng phát triển. |
-| [`adaptive-multi-agent-v3.1.zip`](adaptive-multi-agent-v3.1.zip) | Gói để cài vào OpenCode. |
+| [`adaptive-multi-agent/`](adaptive-multi-agent/) | Installable skill, advisory policy, references and templates. |
+| [`plugin/`](plugin/) | Optional V2 server tool and scoring tests. |
+| [`scripts/`](scripts/) | Installer, package validator and reproducible benchmark. |
+| [`examples/`](examples/) | Runnable installation demo and an example prompt. |
+| [`docs/`](docs/) | Project design and static documentation site. |
+| [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) | Ways to participate and report problems. |
 
-## Kiểm tra và nâng cấp
-
-Workflow [Validate package](.github/workflows/validate.yml) chạy khi có pull request hoặc cập nhật nhánh `main`. Nó kiểm tra cấu trúc, frontmatter, JSON và sự đồng nhất nội dung giữa nguồn skill và ZIP. Với Python 3.12+, có thể chạy từ gốc repo:
+## Verify changes
 
 ```bash
 python scripts/validate_package.py
+python -m unittest discover -s tests
+node --test plugin/score.test.mjs
 ```
 
-Nếu đang dùng V3.0 đã tùy chỉnh, sao lưu thư mục skill và hợp nhất mục `adaptive_reasoning` từ policy mẫu. Đặt `adaptive_reasoning.enabled` thành `false` để giữ cách chọn mức suy luận trước V3.1. Xem [hướng dẫn đóng góp](CONTRIBUTING.md) để biết cách cập nhật và đóng gói lại.
-
-## Phạm vi hỗ trợ
-
-Gói gồm hướng dẫn, tài liệu và mẫu cấu hình tham khảo. Khả năng chạy agent song song, chuyển tuyến tự động, đo chi phí và điều chỉnh tham số suy luận phụ thuộc vào OpenCode hoặc plugin đang chạy. CI xác minh gói phân phối; việc đánh giá chất lượng model và hạn mức cần thực hiện trên môi trường sử dụng thực tế.
+[CI](.github/workflows/validate.yml) checks that the skill source matches the ZIP, exercises the installer, and tests the effort scorer against the shipped policy. Actual scheduling, model changes, accounting, and background recovery depend on host support and user permissions.

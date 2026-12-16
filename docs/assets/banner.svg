@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">Adaptive Multi-Agent V3.1</title>
+  <desc id="description">A lead node assigns work to three collaborators.</desc>
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%">
+      <stop stop-color="#10182f"/>
+      <stop offset="1" stop-color="#183b50"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#91aed1" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#background)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#grid)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="65" y="81" fill="#97ebce" font-size="19" font-weight="600" letter-spacing="3">OPENCODE SKILL</text>
+    <text x="65" y="161" fill="#f0f5ff" font-size="62" font-weight="700">Adaptive Multi-Agent</text>
+    <text x="68" y="219" fill="#b9cfe4" font-size="26">Delegate with scope. Verify with evidence.</text>
+    <text x="68" y="269" fill="#97ebce" font-size="18" font-weight="600">V3.1</text>
+  </g>
+  <g fill="none" stroke="#97ebce" stroke-width="4">
+    <path d="M864 160H930M930 160L1034 73M930 160H1092M930 160L1034 247"/>
+    <circle cx="930" cy="160" r="42" fill="#12323f"/>
+    <circle cx="1034" cy="73" r="19" fill="#315671"/>
+    <circle cx="1092" cy="160" r="19" fill="#315671"/>
+    <circle cx="1034" cy="247" r="19" fill="#315671"/>
+  </g>
+  <path d="m914 160 11 11 22-23" fill="none" stroke="#97ebce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

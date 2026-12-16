@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adaptive Multi-Agent V3.1 — OpenCode Skill</title>
+  <meta name="description" content="An OpenCode V2 skill for dividing work across AI agents, choosing reasoning effort, and verifying results.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" aria-labelledby="logo-title" role="img">
+        <circle cx="50" cy="50" r="42" fill="#111"/>
+        <path d="M50 15 L35 35 L50 45 L65 35 Z" fill="none" stroke="#fff" stroke-width="4"/>
+        <text x="50" y="55" font-family="system, sans-serif" font-size="14" fill="#fff" text-anchor="middle" aria-hidden="true">AC</text>
+      </svg>
+      <h1 id="logo-title" style="margin:0;font-size:16;font-weight:600;line-height:1;">Adaptive Multi-Agent</h1>
+    </div>
+    <nav class="lang-switch">
+      <a href="index.html" lang="en" class="lang-btn active">EN</a>
+      <a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/blob/main/README.vi.md" lang="vi" class="lang-btn">Tiếng Việt</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+
+    <section class="hero">
+      <img src="assets/banner.svg" width="1200" height="320" style="width:100%;height:auto" alt="">
+      <h2>Coordinate multiple AI agents in OpenCode</h2>
+      <p>Skill for delegating tasks, selecting models by role, and evidence-based hand‑off before reporting completion.</p>
+      <a href="#get-started" class="btn-primary">Get started</a>
+    </section>
+
+    <section id="why" class="card">
+      <h3>Why use this skill?</h3>
+      <ul>
+        <li>Avoid single‑model bottlenecks on large tasks</li>
+        <li>Parallel independent investigation with OpenCode workers</li>
+        <li>Evidence‑first hand‑off: verify results before hand‑off</li>
+        <li>Adaptive reasoning effort: 0–100 scale, five levels from minimal to maximum</li>
+      </ul>
+    </section>
+
+    <section id="get-started" class="card">
+      <h3>Get started</h3>
+      <ol>
+        <li>Download <a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1">the V3.1 ZIP</a> or clone the repository.</li>
+        <li>Place the folder in one of the supported locations (project‑local, global config, or XDG config).</li>
+        <li>Reference the skill in your project: <code>@adaptive-multi-agent</code></li>
+        <li>Ask <code>@adaptive-multi-agent</code> to inspect available agents before delegating work.</li>
+      </ol>
+      <p><strong>Tip:</strong> For first use, see the <a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1">repo README</a> for install steps.</p>
+    </section>
+
+    <section id="core-functions" class="card">
+      <h3>Core functions</h3>
+      <dl>
+        <div><dt>Task decomposition</dt><dd>Identify outputs, dependencies, file scope and acceptance criteria for each agent.</dd></div>
+        <div><dt>Role‑based model selection</dt><dd>Match configured model to task difficulty and granted rights; prefer free‑tier when capable.</dd></div>
+        <div><dt>Adaptive reasoning effort</dt><dd>Score each item 0–4 on complexity, uncertainty, dependency, consequence, and verification difficulty; compute weighted average 0–100; propose one of five levels.</dd></div>
+        <div><dt>Limited error recovery</dt><dd>Save progress, distinguish transient vs auth/exhaustion errors, select an allowed fallback.</dd></div>
+      </dl>
+    </section>
+
+    <section id="docs-community" class="card">
+      <h3>Docs &amp; community</h3>
+      <ul>
+        <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1">Repo on GitHub</a></li>
+        <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases">Releases</a> — download ZIP directly</li>
+        <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/issues">Issues</a> — bug reports and feature requests</li>
+        <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/discussions">Discussions</a> — questions and examples</li>
+        <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/blob/main/docs/project-overview.md">Project overview</a> (docs/project-overview.md)</li>
+        <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/blob/main/adaptive-multi-agent/SKILL.md">Skill guide</a></li>
+        <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/blob/main/adaptive-multi-agent/policy.json">Policy template</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Banhmimohanh — Adaptive Multi‑Agent V3.1</p>
+    <ul>
+      <li><a href="https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1">GitHub</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.opencode/orchestration-state/
+.runtime-state/
+*.db
+*.db-shm
+*.db-wal
