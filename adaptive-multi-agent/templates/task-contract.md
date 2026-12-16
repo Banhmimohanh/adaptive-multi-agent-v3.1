@@ -1,0 +1,14 @@
+# Task contract
+- Task ID:
+- Assigned role / actual agent:
+- Preferred / effective model (if observable):
+- Objective and deliverable:
+- Relevant context / artifact references:
+- Dependencies:
+- Allowed tools and permissions:
+- Read scope:
+- Exclusive write scope:
+- Acceptance criteria and tests:
+- Budget / stop conditions:
+- Report: status, evidence, files changed, commands/tests, assumptions, blockers, next step.
+- Adaptive effort (optional): estimated score, requested logical effort, authorized model-specific control, limits and rationale.

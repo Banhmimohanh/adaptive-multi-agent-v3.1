@@ -1,0 +1,11 @@
+# Worker report
+- Task ID / role / effective model (if known):
+- Status: VERIFIED / REVIEW / BLOCKED / FAILED / CANCELLED
+- Deliverable and evidence:
+- Files inspected / changed:
+- Commands executed / tests and results:
+- Confirmed findings / hypotheses / uncertainties:
+- Conflicts, limitations and remaining tasks:
+- Token/cost/latency (measured, estimated or unknown):
+- Suggested next step:
+- Adaptive effort (optional): requested logical effort / effective native effort if observable / reassessment reason and outcome.

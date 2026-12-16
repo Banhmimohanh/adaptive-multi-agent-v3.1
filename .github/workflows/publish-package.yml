@@ -1,0 +1,42 @@
+name: Publish skill package
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+      - name: Validate the release source and ZIP
+        run: python3 scripts/validate_package.py
+      - uses: oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128 # v2.0.4
+        with:
+          version: '1.4.0'
+          token: ''
+      - name: Publish the ZIP to GitHub Packages
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+(\.[0-9]+){1,2}$ ]]
+          archive="adaptive-multi-agent-${RELEASE_TAG}.zip"
+          test -f "$archive"
+          target="ghcr.io/${GITHUB_REPOSITORY,,}:${RELEASE_TAG}"
+          printf '%s\n' "$GHCR_TOKEN" | oras push \
+            --username "$GITHUB_ACTOR" --password-stdin \
+            --artifact-type application/vnd.banhmimohanh.adaptive-multi-agent.v1 \
+            --annotation "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --annotation "org.opencontainers.image.version=$RELEASE_TAG" \
+            --annotation "org.opencontainers.image.description=Adaptive Multi-Agent skill ZIP for OpenCode" \
+            "$target" "${archive}:application/zip"
