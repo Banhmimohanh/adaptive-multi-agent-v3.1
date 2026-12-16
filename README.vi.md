@@ -62,7 +62,7 @@ Workflow phát hành phân phối cùng ZIP dưới dạng hiện vật OCI cho 
 oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.1
 ```
 
-[GitHub Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) cung cấp tệp ZIP tải trực tiếp qua trình duyệt.
+[GitHub Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) cung cấp tệp ZIP tải trực tiếp qua trình duyệt: bản hiện tại ở [release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) và gói V3.0 ở [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0).
 
 ## Cấu trúc repo
 

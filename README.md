@@ -59,7 +59,7 @@ The separate [local runtime preview](runtime/README.md) executes a JSON plan wit
 
 ## Distribution
 
-[Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) has the current ZIP and the previous V3 ZIP. The GHCR workflow distributes the V3.1 ZIP as a versioned OCI artifact:
+[Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) has the current ZIP, and [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0) preserves the previous V3.0 archive. The GHCR workflow distributes the V3.1 ZIP as a versioned OCI artifact:
 
 ```bash
 oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.1
