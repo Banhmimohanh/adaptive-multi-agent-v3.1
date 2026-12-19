@@ -55,8 +55,8 @@
     closeMenu();
   });
   const scripts = {
-    windows: 'git clone https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1.git\ncd adaptive-multi-agent-v3.1\npython scripts/install_skill.py --project .',
-    unix: 'git clone https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1.git\ncd adaptive-multi-agent-v3.1\npython3 scripts/install_skill.py --project .'
+    windows: 'git clone https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo.git\ncd adaptive-multi-agent-v3.2-omo\npython scripts/install_skill.py --project .',
+    unix: 'git clone https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo.git\ncd adaptive-multi-agent-v3.2-omo\npython3 scripts/install_skill.py --project .'
   };
   for (const button of document.querySelectorAll('[data-platform]')) button.addEventListener('click', () => {
     for (const other of document.querySelectorAll('[data-platform]')) {
