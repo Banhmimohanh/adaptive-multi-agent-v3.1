@@ -4,9 +4,9 @@
 
 **An OpenCode V2 skill for coordinating multiple AI agents.** Divide work into verifiable tasks, choose models by role, recover from failures within agreed limits, and check results before delivery.
 
-[![Validate package](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml)
+[![Validate package](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/actions/workflows/validate.yml)
 
-[Tiếng Việt](README.vi.md) · [Documentation site](https://banhmimohanh.github.io/adaptive-multi-agent-v3.1/) · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki) · [Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/discussions)
+[Tiếng Việt](README.vi.md) · [Documentation site](https://banhmimohanh.github.io/adaptive-multi-agent-v3.2-omo/) · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/wiki) · [Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/discussions)
 
 ## Project direction
 
@@ -30,7 +30,7 @@ With this repository cloned and Python 3.12+, install in one command from its ro
 python scripts/install_skill.py
 ```
 
-Add `--project PATH` to install in an existing project's `.opencode/skills` directory. The installer preserves an existing installation. Otherwise, download and extract the [V3.2 ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip), then copy the complete `adaptive-multi-agent/` directory:
+Add `--project PATH` to install in an existing project's `.opencode/skills` directory. The installer preserves an existing installation. Otherwise, download and extract the [V3.2 ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip), then copy the complete `adaptive-multi-agent/` directory:
 
 | Scope | Resulting file |
 | --- | --- |
@@ -61,7 +61,7 @@ Practical [field guides](docs/guides/README.md) cover token discipline, multi-ag
 
 ## Distribution
 
-[Release v3.2](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.2) has the current ZIP (`adaptive-multi-agent-v3.2-omo.zip`). [Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) and [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0) are preserved as historical archives. The GHCR workflow distributes the V3.2 ZIP as a versioned OCI artifact:
+[Release v3.2](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/tag/v3.2) has the current ZIP (`adaptive-multi-agent-v3.2-omo.zip`). [Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/tag/v3.1) and [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/tag/v3.0) are preserved as historical archives. The GHCR workflow distributes the V3.2 ZIP as a versioned OCI artifact:
 
 ```bash
 oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.2

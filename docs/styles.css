@@ -1,5 +1,5 @@
 /* ==========================================================
-   Adaptive Multi‑Agent V3.1 — GitHub Pages (subpath /adaptive-multi-agent-v3.1/)
+   Adaptive Multi‑Agent — GitHub Pages (subpath /adaptive-multi-agent-v3.2-omo/)
    No external fonts, scripts or trackers. Styles are self‑contained.
    ========================================================== */
 
@@ -8,7 +8,7 @@ html{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,U
 *,*:before,*:after{box-sizing:inherit;margin:0;padding:0}
 body{margin:0;padding:0;background:#fff;color:#111}
 
-/* Subpath‑aware base — works when served from /adaptive-multi-agent-v3.1/ */
+/* Subpath‑aware base — works when served from /adaptive-multi-agent-v3.2-omo/ */
 .base{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;}
 .base>*{pointer-events:auto}
 

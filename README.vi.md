@@ -1,12 +1,12 @@
 # Adaptive Multi-Agent V3.2
 
-[English](README.md) · **Tiếng Việt** · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki)
+[English](README.md) · **Tiếng Việt** · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/wiki)
 
 **Skill điều phối nhiều AI agent cho OpenCode V2.** Giúp agent chính chia việc, chọn model theo vai trò, xử lý lỗi có giới hạn và kiểm chứng kết quả trước khi bàn giao.
 
-[![Validate package](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml)
+[![Validate package](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/actions/workflows/validate.yml)
 
-[Tải ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip) · [Bản phát hành](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Thiết kế và định hướng](docs/project-overview.md) · [Đóng góp](CONTRIBUTING.md)
+[Tải ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip) · [Bản phát hành](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases) · [Thiết kế và định hướng](docs/project-overview.md) · [Đóng góp](CONTRIBUTING.md)
 
 ## Mục tiêu dự án
 
@@ -38,7 +38,7 @@ Thêm `--project PATH` để cài riêng dự án. Trình cài đặt giữ nguy
 
 Để cài thủ công:
 
-1. Tải và giải nén [adaptive-multi-agent-v3.2-omo.zip](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip), hoặc lấy thư mục [`adaptive-multi-agent/`](adaptive-multi-agent/) từ repo.
+1. Tải và giải nén [adaptive-multi-agent-v3.2-omo.zip](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip), hoặc lấy thư mục [`adaptive-multi-agent/`](adaptive-multi-agent/) từ repo.
 2. Sao chép **cả thư mục** `adaptive-multi-agent` vào một trong các vị trí:
 
    | Phạm vi | Đường dẫn sau khi chép |
@@ -62,7 +62,7 @@ Workflow phát hành phân phối cùng ZIP dưới dạng hiện vật OCI cho 
 oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.2
 ```
 
-[GitHub Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) cung cấp tệp ZIP tải trực tiếp qua trình duyệt: bản hiện tại ở [release v3.2](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.2) (tệp `adaptive-multi-agent-v3.2-omo.zip`), bản V3.1 ở [release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) và gói V3.0 ở [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0) được lưu giữ như kho lưu trữ lịch sử.
+[GitHub Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases) cung cấp tệp ZIP tải trực tiếp qua trình duyệt: bản hiện tại ở [release v3.2](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/tag/v3.2) (tệp `adaptive-multi-agent-v3.2-omo.zip`), bản V3.1 ở [release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/tag/v3.1) và gói V3.0 ở [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/tag/v3.0) được lưu giữ như kho lưu trữ lịch sử.
 
 ## Cấu trúc repo
 
@@ -73,7 +73,7 @@ oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.2
 | [`references/`](adaptive-multi-agent/references/) | [Cách vận hành](adaptive-multi-agent/references/operations.md) và [bảng chọn mức suy luận](adaptive-multi-agent/references/adaptive-reasoning.md). |
 | [`templates/`](adaptive-multi-agent/templates/) | Mẫu giao việc, báo cáo và trạng thái theo dự án. |
 | [`docs/project-overview.md`](docs/project-overview.md) | Luồng làm việc, ví dụ thực tế, giới hạn và định hướng phát triển. |
-| [`adaptive-multi-agent-v3.2-omo.zip`](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip) | Gói để cài vào OpenCode. |
+| [`adaptive-multi-agent-v3.2-omo.zip`](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip) | Gói để cài vào OpenCode. |
 
 ## Kiểm tra và nâng cấp
 

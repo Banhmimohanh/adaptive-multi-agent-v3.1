@@ -2,7 +2,7 @@
 
 ## Báo lỗi hoặc đề xuất
 
-Mở một [issue trên GitHub](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/issues) với tiêu đề cụ thể. Khi báo lỗi, ghi phiên bản OpenCode, phiên bản skill, các bước tái hiện, kết quả mong đợi và kết quả thực tế. Nếu vấn đề liên quan đến model hoặc điều phối, cho biết khả năng nào của OpenCode đã được xác nhận. Che thông tin đăng nhập và dữ liệu riêng trong cấu hình, log, ảnh và ví dụ.
+Mở một [issue trên GitHub](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo/issues) với tiêu đề cụ thể. Khi báo lỗi, ghi phiên bản OpenCode, phiên bản skill, các bước tái hiện, kết quả mong đợi và kết quả thực tế. Nếu vấn đề liên quan đến model hoặc điều phối, cho biết khả năng nào của OpenCode đã được xác nhận. Che thông tin đăng nhập và dữ liệu riêng trong cấu hình, log, ảnh và ví dụ.
 
 ## Quy trình thay đổi
 

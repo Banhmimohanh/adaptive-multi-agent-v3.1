@@ -7,7 +7,7 @@ A short screen recording for GitHub Discussions, YouTube Shorts, or a social pos
 - Use a clean terminal at the repository root.
 - Increase terminal font size and clear the screen.
 - Start with a fresh database file (for example delete `demo.db` or use a new name); each runtime `start` needs a new state database.
-- Have the repository URL ready as an end card: `github.com/banhmimohanh/adaptive-multi-agent-v3.1`.
+- Have the repository URL ready as an end card: `github.com/Banhmimohanh/adaptive-multi-agent-v3.2-omo`.
 - Do not imply that the local runtime calls a real model or provider. The example uses deterministic local adapters and local credits.
 
 ## Shot list

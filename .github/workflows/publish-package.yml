@@ -32,7 +32,8 @@ jobs:
           [[ "$RELEASE_TAG" =~ ^v[0-9]+(\.[0-9]+){1,2}$ ]]
           archive="adaptive-multi-agent-${RELEASE_TAG}-omo.zip"
           test -f "$archive"
-          target="ghcr.io/${GITHUB_REPOSITORY,,}:${RELEASE_TAG}"
+          # Keep the existing package address after repository renames.
+          target="ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:${RELEASE_TAG}"
           printf '%s\n' "$GHCR_TOKEN" | oras push \
             --username "$GITHUB_ACTOR" --password-stdin \
             --artifact-type application/vnd.banhmimohanh.adaptive-multi-agent.v1 \
