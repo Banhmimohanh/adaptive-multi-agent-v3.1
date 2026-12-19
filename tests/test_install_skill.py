@@ -56,7 +56,7 @@ class InstallSkillTests(unittest.TestCase):
         result = self.run_installer("--project", self.project)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(list(self.skills.iterdir()), [self.destination])
-        with ZipFile(ROOT / f"{SKILL}-v3.1.zip") as archive:
+        with ZipFile(ROOT / f"{SKILL}-v3.2-omo.zip") as archive:
             expected = {
                 entry.filename: archive.read(entry)
                 for entry in archive.infolist()

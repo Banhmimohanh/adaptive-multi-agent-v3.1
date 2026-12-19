@@ -11,7 +11,7 @@ from zipfile import ZipFile, ZipInfo
 
 
 SKILL = "adaptive-multi-agent"
-DEFAULT_ARCHIVE = Path(__file__).resolve().parents[1] / f"{SKILL}-v3.1.zip"
+DEFAULT_ARCHIVE = Path(__file__).resolve().parents[1] / f"{SKILL}-v3.2-omo.zip"
 WINDOWS_DEVICES = {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"} | {
     f"{device}{digit}" for device in ("COM", "LPT") for digit in "123456789¹²³"
 }

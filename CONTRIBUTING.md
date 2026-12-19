@@ -16,7 +16,7 @@ Mở một [issue trên GitHub](https://github.com/Banhmimohanh/adaptive-multi-a
 Yêu cầu Python 3.12 trở lên. Tạo lại ZIP khi thư mục skill thay đổi:
 
 ```bash
-python -m zipfile -c adaptive-multi-agent-v3.1.zip adaptive-multi-agent
+python -m zipfile -c adaptive-multi-agent-v3.2-omo.zip adaptive-multi-agent
 ```
 
 Kiểm tra sau khi đóng gói hoặc sau khi sửa tài liệu:

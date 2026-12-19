@@ -1,4 +1,4 @@
-# Adaptive Multi-Agent V3.1
+# Adaptive Multi-Agent V3.2
 
 [English](README.md) · **Tiếng Việt** · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki)
 
@@ -6,7 +6,7 @@
 
 [![Validate package](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/actions/workflows/validate.yml)
 
-[Tải ZIP](https://raw.githubusercontent.com/Banhmimohanh/adaptive-multi-agent-v3.1/main/adaptive-multi-agent-v3.1.zip) · [Bản phát hành](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Thiết kế và định hướng](docs/project-overview.md) · [Đóng góp](CONTRIBUTING.md)
+[Tải ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip) · [Bản phát hành](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) · [Thiết kế và định hướng](docs/project-overview.md) · [Đóng góp](CONTRIBUTING.md)
 
 ## Mục tiêu dự án
 
@@ -24,7 +24,7 @@ Skill phù hợp với người dùng OpenCode đã có hoặc định cấu hì
 | Phục hồi lỗi có giới hạn | Lưu tiến độ, phân biệt lỗi tạm thời với lỗi xác thực hoặc hết hạn mức, rồi chọn phương án thay thế được phép. |
 | Bộ nhớ và kiểm chứng | Có mẫu theo dõi nhiệm vụ, quyết định, trạng thái nhà cung cấp và điểm khôi phục. Agent chính đối chiếu báo cáo với tệp, kiểm thử hoặc kết quả quan sát được. |
 
-**Mới trong V3.1:** Module 15 bổ sung *Adaptive Reasoning Effort*, dùng thang 0–100 để đề xuất một trong năm mức từ `minimal` đến `maximum`. Mức đề xuất và mức áp dụng được ghi nhận riêng khi cần. Xem [hướng dẫn chi tiết](adaptive-multi-agent/references/adaptive-reasoning.md) và [lịch sử thay đổi](adaptive-multi-agent/CHANGELOG.md).
+**Mới trong V3.2:** Thêm [hướng dẫn tích hợp OMO tùy chọn](adaptive-multi-agent/references/omo-integration.md), giữ nguyên 35 module và *Adaptive Reasoning Effort* từ V3.1. OMO được cài riêng; bản phát hành này chưa kiểm thử việc giao tác vụ qua OMO. Xem [quy tắc chọn mức suy luận](adaptive-multi-agent/references/adaptive-reasoning.md) và [lịch sử thay đổi](adaptive-multi-agent/CHANGELOG.md).
 
 ## Cài đặt và chạy thử
 
@@ -38,7 +38,7 @@ Thêm `--project PATH` để cài riêng dự án. Trình cài đặt giữ nguy
 
 Để cài thủ công:
 
-1. Tải và giải nén [adaptive-multi-agent-v3.1.zip](adaptive-multi-agent-v3.1.zip), hoặc lấy thư mục [`adaptive-multi-agent/`](adaptive-multi-agent/) từ repo.
+1. Tải và giải nén [adaptive-multi-agent-v3.2-omo.zip](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip), hoặc lấy thư mục [`adaptive-multi-agent/`](adaptive-multi-agent/) từ repo.
 2. Sao chép **cả thư mục** `adaptive-multi-agent` vào một trong các vị trí:
 
    | Phạm vi | Đường dẫn sau khi chép |
@@ -59,10 +59,10 @@ Nếu OpenCode chưa thấy skill, kiểm tra đúng đường dẫn, tránh l�
 Workflow phát hành phân phối cùng ZIP dưới dạng hiện vật OCI cho người dùng [ORAS](https://oras.land/). Tải rồi giải nén và cài skill theo các bước trên:
 
 ```bash
-oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.1
+oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.2
 ```
 
-[GitHub Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) cung cấp tệp ZIP tải trực tiếp qua trình duyệt: bản hiện tại ở [release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) và gói V3.0 ở [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0).
+[GitHub Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) cung cấp tệp ZIP tải trực tiếp qua trình duyệt: bản hiện tại ở [release v3.2](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.2) (tệp `adaptive-multi-agent-v3.2-omo.zip`), bản V3.1 ở [release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) và gói V3.0 ở [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0) được lưu giữ như kho lưu trữ lịch sử.
 
 ## Cấu trúc repo
 
@@ -73,7 +73,7 @@ oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.1
 | [`references/`](adaptive-multi-agent/references/) | [Cách vận hành](adaptive-multi-agent/references/operations.md) và [bảng chọn mức suy luận](adaptive-multi-agent/references/adaptive-reasoning.md). |
 | [`templates/`](adaptive-multi-agent/templates/) | Mẫu giao việc, báo cáo và trạng thái theo dự án. |
 | [`docs/project-overview.md`](docs/project-overview.md) | Luồng làm việc, ví dụ thực tế, giới hạn và định hướng phát triển. |
-| [`adaptive-multi-agent-v3.1.zip`](adaptive-multi-agent-v3.1.zip) | Gói để cài vào OpenCode. |
+| [`adaptive-multi-agent-v3.2-omo.zip`](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip) | Gói để cài vào OpenCode. |
 
 ## Kiểm tra và nâng cấp
 
@@ -83,7 +83,7 @@ Workflow [Validate package](.github/workflows/validate.yml) chạy khi có pull 
 python scripts/validate_package.py
 ```
 
-Nếu đang dùng V3.0 đã tùy chỉnh, sao lưu thư mục skill và hợp nhất mục `adaptive_reasoning` từ policy mẫu. Đặt `adaptive_reasoning.enabled` thành `false` để giữ cách chọn mức suy luận trước V3.1. Xem [hướng dẫn đóng góp](CONTRIBUTING.md) để biết cách cập nhật và đóng gói lại.
+Nếu đang dùng V3.1 đã tùy chỉnh, sao lưu thư mục skill. Không có thay đổi bắt buộc về policy. Xem [hướng dẫn đóng góp](CONTRIBUTING.md) để biết cách cập nhật và đóng gói lại.
 
 ## Phạm vi hỗ trợ
 

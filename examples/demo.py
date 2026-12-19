@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "adaptive-multi-agent-v3.1.zip"
+ARCHIVE = ROOT / "adaptive-multi-agent-v3.2-omo.zip"
 SKILL_FILE = "adaptive-multi-agent/SKILL.md"
 
 

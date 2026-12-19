@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
-  <title id="title">Adaptive Multi-Agent V3.1</title>
+  <title id="title">Adaptive Multi-Agent V3.2</title>
   <desc id="description">A lead node assigns work to three collaborators.</desc>
   <defs>
     <linearGradient id="background" x2="100%" y2="100%">
@@ -16,7 +16,7 @@
     <text x="65" y="81" fill="#97ebce" font-size="19" font-weight="600" letter-spacing="3">OPENCODE SKILL</text>
     <text x="65" y="161" fill="#f0f5ff" font-size="62" font-weight="700">Adaptive Multi-Agent</text>
     <text x="68" y="219" fill="#b9cfe4" font-size="26">Delegate with scope. Verify with evidence.</text>
-    <text x="68" y="269" fill="#97ebce" font-size="18" font-weight="600">V3.1</text>
+    <text x="68" y="269" fill="#97ebce" font-size="18" font-weight="600">V3.2</text>
   </g>
   <g fill="none" stroke="#97ebce" stroke-width="4">
     <path d="M864 160H930M930 160L1034 73M930 160H1092M930 160L1034 247"/>

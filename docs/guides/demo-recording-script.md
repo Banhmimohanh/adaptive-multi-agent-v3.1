@@ -16,7 +16,7 @@ A short screen recording for GitHub Discussions, YouTube Shorts, or a social pos
 | --- | --- | --- |
 | 0–5s | Title card: **"An agent failed mid-task. Now what?"** | "Most multi-agent demos show the happy path. Let's show the failure path." |
 | 5–16s | Run `python examples/demo.py` and show the output | "First, validate and install the skill into a throwaway project." |
-| 16–20s | Point at `OK: 19 skill files match...` | "The package matches the release ZIP, byte for byte." |
+| 16–20s | Point at `OK: 20 skill files match...` | "The skill source matches the release ZIP. The demo also compares the installed SKILL.md byte for byte." |
 | 20–25s | Run `python -m runtime start examples/runtime-plan.json --state demo.db` | "Now run a small plan: draft, then review." |
 | 25–38s | Highlight the attempts list: `worker-unavailable` → `transient_failure`, then `worker-text` → `completed`, then `reviewer-1` → `completed` | "The first worker fails. The next compatible route takes over, the quality gate passes, and the reviewer runs." |
 | 38–45s | Highlight `"spent": 6, "budget": 10` and the review task effort fields | "Three attempts, six of ten local credits, with effort recommendations recorded per task." |
@@ -28,7 +28,7 @@ A short screen recording for GitHub Discussions, YouTube Shorts, or a social pos
 `python examples/demo.py` prints lines like:
 
 ```text
-OK: 19 skill files match adaptive-multi-agent-v3.1.zip; frontmatter and JSON checked.
+OK: 20 skill files match adaptive-multi-agent-v3.2-omo.zip; frontmatter and JSON checked.
 Installed adaptive-multi-agent to <temporary project>/.opencode/skills/adaptive-multi-agent
 OK: project-local SKILL.md matches the release ZIP byte for byte.
 ```

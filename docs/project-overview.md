@@ -55,6 +55,8 @@ Agent chính có thể giao một agent khảo sát định dạng hiện tại 
 
 **Đã có trong V3.1:** 35 module hướng dẫn, policy tham khảo, quy tắc chọn mức suy luận, mẫu giao việc và trạng thái, cùng quy trình kiểm tra gói phát hành.
 
+**Mới trong V3.2:** [Hướng dẫn tích hợp OMO tùy chọn](../adaptive-multi-agent/references/omo-integration.md) để xác minh khả năng của runtime, phân định ai điều phối tác vụ và tránh thử lại trùng. Gói v3.2 không cài hoặc chạy OMO.
+
 **Hướng phát triển đề xuất:** thêm các kịch bản mẫu theo loại nhiệm vụ, duy trì bảng tính năng đã kiểm chứng theo phiên bản OpenCode và mở rộng kiểm thử việc nạp skill. Những tích hợp tự động sâu hơn, như khôi phục phiên hoặc đo chi phí theo model, cần được đánh giá với runtime và dữ liệu thực tế trước khi công bố hỗ trợ.
 
 Đọc thêm [tài liệu vận hành](../adaptive-multi-agent/references/operations.md), [policy mẫu](../adaptive-multi-agent/policy.json) và [lịch sử thay đổi](../adaptive-multi-agent/CHANGELOG.md).

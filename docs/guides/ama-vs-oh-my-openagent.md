@@ -1,12 +1,12 @@
 # Adaptive Multi-Agent vs Oh My OpenAgent
 
-Adaptive Multi-Agent V3.1 (AMA) and Oh My OpenAgent (OmO) both deal with multi-agent coding work, but they are different kinds of product. AMA is an OpenCode V2 skill: a 35-module policy plus optional tooling that guides your existing OpenCode agents and models. OmO is a standalone agent distribution with its own binary, harness, memory, model sign-in flow, and prompt keywords.
+Adaptive Multi-Agent V3.2 (AMA) is an OpenCode V2 skill with a 35-module policy and optional tooling for your existing agents and models. This guide compares it with Oh My OpenAgent's standalone distribution. AMA's separate [optional OMO integration guide](../../adaptive-multi-agent/references/omo-integration.md) applies to a compatible OMO runtime already installed in OpenCode.
 
 Neither is inherently better. The right choice depends on whether you want to stay inside an existing OpenCode setup or adopt a larger, opinionated environment. OmO details below are based on its public README as of 2026-12-16; check upstream documentation before installing because the project moves quickly.
 
 ## At a glance
 
-| Aspect | Adaptive Multi-Agent V3.1 (AMA) | Oh My OpenAgent (OmO) |
+| Aspect | Adaptive Multi-Agent V3.2 (AMA) | Oh My OpenAgent (standalone) |
 | --- | --- | --- |
 | Packaging | Installable skill directory with `SKILL.md`, policy, references, templates | Standalone `omo` command distributed as a native binary or package |
 | Installs into | OpenCode skills directory (project or global) | Own harness, running on `senpi`, a fork of `pi` |

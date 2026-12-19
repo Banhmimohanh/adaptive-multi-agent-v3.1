@@ -1,4 +1,4 @@
-# Adaptive Multi-Agent V3.1 — OpenCode
+# Adaptive Multi-Agent V3.2 — OpenCode + optional OMO
 
 Một skill tổng hợp 35 module: điều phối phân cấp, đổi model theo vai trò, fallback, circuit breaker, lập lịch, giao tiếp, phản biện, quản lý context, bộ nhớ, ngân sách và kiểm chứng.
 
@@ -36,3 +36,7 @@ Không chứa API key, không tự cài plugin, không thực thi mã hoặc tha
 ## Nâng cấp từ V3.0 lên V3.1
 
 Giữ nguyên 35 module, mở rộng module 15 bằng bộ điều khiển Adaptive Reasoning Effort. `references/adaptive-reasoning.md` mô tả điểm 0–100, ánh xạ effort theo model, phản hồi chất lượng, giới hạn và cách xử lý khi runtime không hỗ trợ. `policy.json` thêm nhóm `adaptive_reasoning`; mọi giới hạn cũ giữ nguyên. Khi cập nhật bản đã chỉnh riêng, sao lưu folder và hợp nhất phần `adaptive_reasoning` vào policy hiện tại thay vì ghi đè các giá trị bạn đã đổi. Không xóa project state hoặc native agent config. Tắt bằng `adaptive_reasoning.enabled = false` để quay lại nguyên tắc reasoning V3.0 mà không tắt các module khác. Không phải một runtime controller thực thi API; cần khả năng native/plugin để đặt effort thực tế.
+
+## Tích hợp OMO (V3.2)
+
+Bản này giữ nguyên 35 module, policy.json và các template V3.1. Thêm adapter chỉ thị `references/omo-integration.md`, không chứa mã nguồn/plugin OMO và không tự cài đặt. Kiểm tra `opencode --version` và sao lưu cấu hình trước khi cài OMO Ultimate từ https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/guide/installation.md . Theo hướng dẫn chính thức, dùng `bunx oh-my-openagent install` nếu bản tương thích và đã có Bun; kiểm tra bằng `bunx oh-my-openagent doctor`. Cài skill như trên rồi kích hoạt `@adaptive-multi-agent` (nếu phiên bản hỗ trợ) hoặc yêu cầu agent tải skill. Yêu cầu giữ nguyên model chính và chỉ sử dụng các model/fallback được phép. Chạy smoke tests trong adapter. Không tự động đổi cấu hình hoặc mua API. Có thể quay về V3.1 bằng cách thay lại folder skill; không xóa state dự án. Chưa kiểm thử runtime Windows/OpenCode.

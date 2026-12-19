@@ -9,7 +9,7 @@ from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = "adaptive-multi-agent"
-ARCHIVE = ROOT / f"{SKILL}-v3.1.zip"
+ARCHIVE = ROOT / f"{SKILL}-v3.2-omo.zip"
 REQUIRED = {
     "SKILL.md",
     "README.md",
@@ -17,6 +17,7 @@ REQUIRED = {
     "policy.json",
     "references/adaptive-reasoning.md",
     "references/operations.md",
+    "references/omo-integration.md",
     "templates/task-contract.md",
     "templates/worker-report.md",
 }

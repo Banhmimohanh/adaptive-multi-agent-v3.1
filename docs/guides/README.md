@@ -1,6 +1,6 @@
 # Field guides for coding-agent orchestration
 
-Practical, evidence-first guides for developers using OpenCode and coding agents. Each guide separates what Adaptive Multi-Agent V3.1 actually does from what depends on OpenCode, your configured models, or your own measurements.
+Practical, evidence-first guides for developers using OpenCode and coding agents. Each guide separates what Adaptive Multi-Agent V3.2 actually does from what depends on OpenCode, your configured models, or your own measurements.
 
 ## Start here
 
@@ -24,4 +24,4 @@ Also included: a [45–60 second demo recording script](demo-recording-script.md
 - Run the deterministic runtime preview with `python -m runtime start examples/runtime-plan.json --state demo.db` and inspect it with `python -m runtime status --state demo.db`.
 - Run the package benchmark with `python scripts/benchmark_package.py --runs 15`. It measures local package handling only, not model quality or provider cost.
 
-Repository: [Banhmimohanh/adaptive-multi-agent-v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1) · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki) · [Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases)
+Repository: [Banhmimohanh/adaptive-multi-agent-v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1) · [Wiki](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/wiki) · [Releases](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases) (current: v3.2, `adaptive-multi-agent-v3.2-omo.zip`)

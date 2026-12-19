@@ -1,6 +1,6 @@
-![Adaptive Multi-Agent V3.1](docs/assets/banner.svg)
+![Adaptive Multi-Agent V3.2](docs/assets/banner.svg)
 
-# Adaptive Multi-Agent V3.1
+# Adaptive Multi-Agent V3.2
 
 **An OpenCode V2 skill for coordinating multiple AI agents.** Divide work into verifiable tasks, choose models by role, recover from failures within agreed limits, and check results before delivery.
 
@@ -20,7 +20,7 @@ Multi-step work is easier to review when each agent has a clear deliverable, fil
 | Bounded recovery | Checkpoint useful work, classify errors, honor provider limits and retry only the unfinished part. |
 | Evidence and memory | Verify reports against files, test results or other observable outputs. Keep project state concise and free of secrets. |
 
-**V3.1** adds the Adaptive Reasoning Effort rubric to module 15 while preserving all 35 modules. See the [Vietnamese design overview](docs/project-overview.md), [reasoning rubric](adaptive-multi-agent/references/adaptive-reasoning.md), and [changelog](adaptive-multi-agent/CHANGELOG.md).
+**V3.2** keeps all 35 modules and the Adaptive Reasoning Effort rubric introduced in V3.1. It adds an [optional OMO integration guide](adaptive-multi-agent/references/omo-integration.md) for OpenCode setups with a compatible OMO runtime. OMO is installed separately; dispatch through OMO has not been tested for this release. See the [Vietnamese design overview](docs/project-overview.md), [reasoning rubric](adaptive-multi-agent/references/adaptive-reasoning.md), and [changelog](adaptive-multi-agent/CHANGELOG.md).
 
 ## Quick start
 
@@ -30,7 +30,7 @@ With this repository cloned and Python 3.12+, install in one command from its ro
 python scripts/install_skill.py
 ```
 
-Add `--project PATH` to install in an existing project's `.opencode/skills` directory. The installer preserves an existing installation. Otherwise, download and extract the [V3.1 ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.1/adaptive-multi-agent-v3.1.zip), then copy the complete `adaptive-multi-agent/` directory:
+Add `--project PATH` to install in an existing project's `.opencode/skills` directory. The installer preserves an existing installation. Otherwise, download and extract the [V3.2 ZIP](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/download/v3.2/adaptive-multi-agent-v3.2-omo.zip), then copy the complete `adaptive-multi-agent/` directory:
 
 | Scope | Resulting file |
 | --- | --- |
@@ -61,10 +61,10 @@ Practical [field guides](docs/guides/README.md) cover token discipline, multi-ag
 
 ## Distribution
 
-[Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) has the current ZIP, and [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0) preserves the previous V3.0 archive. The GHCR workflow distributes the V3.1 ZIP as a versioned OCI artifact:
+[Release v3.2](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.2) has the current ZIP (`adaptive-multi-agent-v3.2-omo.zip`). [Release v3.1](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.1) and [release v3.0](https://github.com/Banhmimohanh/adaptive-multi-agent-v3.1/releases/tag/v3.0) are preserved as historical archives. The GHCR workflow distributes the V3.2 ZIP as a versioned OCI artifact:
 
 ```bash
-oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.1
+oras pull ghcr.io/banhmimohanh/adaptive-multi-agent-v3.1:v3.2
 ```
 
 ## Repository guide
